@@ -1,6 +1,6 @@
 export const ROLES = {
   MANAGER: "manager",
   EMPLOYEE: "employee",
-  COWORKER: "coworker"
+  COWORKER: "coworker",
 } as const;
-export type Role = typeof ROLES[keyof typeof ROLES];
+export type Role = (typeof ROLES)[keyof typeof ROLES];

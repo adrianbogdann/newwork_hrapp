@@ -1,5 +1,5 @@
-import { Global, Module } from '@nestjs/common';
-import { knexProvider } from './knex.provider';
+import { Global, Module } from "@nestjs/common";
+import { knexProvider } from "./knex.provider";
 
 @Global()
 @Module({

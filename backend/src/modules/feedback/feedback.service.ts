@@ -85,7 +85,19 @@ export class FeedbackService {
   }
 
   async findGivenByUser(userId: number) {
-    return this.db('feedbacks').where('from_user_id', userId).orderBy('created_at', 'desc');
+    return this.db('feedbacks')
+      .leftJoin('users as to', 'feedbacks.to_user_id', 'to.id')
+      .select(
+        'feedbacks.id',
+        'feedbacks.content',
+        'feedbacks.polished',
+        'feedbacks.created_at',
+        'feedbacks.from_user_id',
+        'feedbacks.to_user_id',
+        this.db.raw(`json_build_object('id', "to"."id", 'email', "to"."email", 'role', "to"."role") as to_user`)
+      )
+      .where('feedbacks.from_user_id', userId)
+      .orderBy('feedbacks.created_at', 'desc');
   }
 
   async updateFeedback(id: number, userId: number, role: string, dto: { content?: string; repolish?: boolean; }) {

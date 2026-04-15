@@ -1,11 +1,11 @@
-# 🏢 Newwork HR App
+# NW HR App
 
 A full-stack HR management system built with **NestJS**, **PostgreSQL**, **Adminer** and **React + Vite**.  
 It includes role-based access, feedback management and absence requests.
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Prerequisites
 - **Docker** and **Docker Compose**
@@ -22,11 +22,11 @@ docker-compose up --build
 
 
 ## URLs:
-🖥️ Frontend → http://localhost:5001
+Frontend → http://localhost:5001
 
-⚙️ Backend (API) → http://localhost:3000/api
+Backend (API) → http://localhost:3000/api
 
-⚙️ Adminer (DB) -> http://localhost:8080 (postgres - postgres)
+Adminer (DB) -> http://localhost:8080 (postgres - postgres)
 
 
 
@@ -43,13 +43,13 @@ docker-compose run backend npx knex seed:run --knexfile dist/db/knexfile.js
 ### 4. Default test users
 | Role          | Email               | Password     |
 | ------------- | --------------------| ------------ |
-| 🧑‍💼 Manager    | [manager@org.test]  | Password123! |
-| 👷 Employee   | [employee@org.test] | Password123! |
-| 🤝 Co-worker  | [coworker@org.test] | Password123! |
+| Manager    | [manager@org.test]  | Password123! |
+| Employee   | [employee@org.test] | Password123! |
+| Co-worker  | [coworker@org.test] | Password123! |
 
 
-## 🏗️ Architecture Overview
-### 🔹 Backend
+## Architecture Overview
+### Backend
 
 Framework: NestJS (TypeScript)
 
@@ -71,7 +71,7 @@ Auth: JWT-based authentication & authorization guard
 
     AI-powered text polishing (via Hugging Face API)
 
-### 🔹 Frontend
+### Frontend
 
 Framework: React 18 + Vite + TypeScript
 
@@ -93,7 +93,7 @@ State/Auth: Context API (AuthContext)
 
     Global header with logout + role-based navigation
 
-### 🔹 Containers
+### Containers
 
     frontend → builds and serves the React app on 5001
 
@@ -103,22 +103,22 @@ State/Auth: Context API (AuthContext)
 
     adminer -> DB viewer
 
-## 🧠 Future Improvements
+## Future Improvements
 
-### 🔧 Backend:
+### Backend:
  - Forgot password && Create new user 
  - POSTMAN collection
  - Use models in services instead of doing the DB work in services to separate logic
  - use DTOs + 'class-validator' for validation and keep controllers clean
  - Eslint config
 
-### 🎨 Frontend:
+### Frontend:
  - Dark mode theme toggle.
  - Forgot password && Create new user 
  - Absence modal in new component instead of ProfilePage
 
 
-## 💡 Local Dev Tips
+## Local Dev Tips
 Run individual services:
 
 ```bash

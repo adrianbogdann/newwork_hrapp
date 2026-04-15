@@ -16,7 +16,7 @@ interface Feedback {
   content: string;
   polished?: string;
   from_user: { id: number; email: string; role: string };
-  to_user_id: { id: number; email: string; role: string };
+  to_user: { id: number; email: string; role: string };
   created_at: string;
 }
 
@@ -104,12 +104,10 @@ const handleDelete = async () => {
   }
 
   return (
-    <div
-      className={`p-3`}
-    >
+    <div className="p-3 space-y-4">
       {/* Only visible to managers and above */}
       {(isCoWorker || isManager)  && (
-        <Card>
+        <Card className="p-4">
           <h2 className="text-lg font-semibold mb-3">Your Given Feedback</h2>
           <div className="space-y-3">
             {given.length === 0 ? (
@@ -149,6 +147,11 @@ const handleDelete = async () => {
                     </div>
                   ) : (
                     <div className="space-y-1">
+                      {fb.to_user?.email && (
+                        <p className="text-xs text-muted-foreground">
+                          To: <span className="font-medium text-foreground">{fb.to_user.email}</span>
+                        </p>
+                      )}
                       <p className="text-sm">{fb.content}</p>
                       {fb.polished && (
                         <p className="text-xs text-muted-foreground italic">
@@ -232,7 +235,8 @@ const handleDelete = async () => {
 
       {/* Feedback form — hidden for employees */}
       {(isCoWorker || isManager) && (
-        <Card>
+        <Card className="p-4">
+          <h2 className="text-lg font-semibold mb-3">Submit Feedback</h2>
           <FeedbackForm onNewFeedback={(f) => setGiven((prev) => [f, ...prev])} />
         </Card>
       )}

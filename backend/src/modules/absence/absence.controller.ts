@@ -8,14 +8,14 @@ import {
   UseGuards,
   Request,
   ForbiddenException,
-} from '@nestjs/common';
-import { AbsenceService } from './absence.service';
-import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
-import { Roles } from '../auth/decorators/roles.decorator';
-import { ROLES } from '../../constants/roles';
+} from "@nestjs/common";
+import { AbsenceService } from "./absence.service";
+import { JwtAuthGuard } from "../auth/guards/jwt-auth.guard";
+import { Roles } from "../auth/decorators/roles.decorator";
+import { ROLES } from "../../constants/roles";
 
 @UseGuards(JwtAuthGuard)
-@Controller('api/absence')
+@Controller("api/absence")
 export class AbsenceController {
   constructor(private readonly absenceService: AbsenceService) {}
 
@@ -27,11 +27,15 @@ export class AbsenceController {
   ) {
     const { start_date, end_date, reason } = body;
     if (!start_date || !end_date || !reason)
-      throw new ForbiddenException('All fields required');
-    return this.absenceService.createAbsence(req.user.id, { start_date, end_date, reason });
+      throw new ForbiddenException("All fields required");
+    return this.absenceService.createAbsence(req.user.id, {
+      start_date,
+      end_date,
+      reason,
+    });
   }
 
-  @Get('me')
+  @Get("me")
   async myAbsences(@Request() req: any) {
     return this.absenceService.getForUser(req.user.id);
   }
@@ -43,8 +47,11 @@ export class AbsenceController {
   }
 
   @Roles(ROLES.MANAGER)
-  @Patch(':id')
-  async updateStatus(@Param('id') id: number, @Body() body: { status: 'approved' | 'rejected' }) {
+  @Patch(":id")
+  async updateStatus(
+    @Param("id") id: number,
+    @Body() body: { status: "approved" | "rejected" },
+  ) {
     return this.absenceService.updateStatus(id, body.status);
   }
 }

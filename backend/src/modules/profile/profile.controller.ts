@@ -7,20 +7,20 @@ import {
   ForbiddenException,
   Patch,
   Body,
-} from '@nestjs/common';
-import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
-import { Roles } from '../auth/decorators/roles.decorator';
-import { ROLES } from '../../constants/roles';
-import { ProfileService } from './profile.service';
-import { PROFILE_FIELDS_PUBLIC } from '../../constants/profile';
+} from "@nestjs/common";
+import { JwtAuthGuard } from "../auth/guards/jwt-auth.guard";
+import { Roles } from "../auth/decorators/roles.decorator";
+import { ROLES } from "../../constants/roles";
+import { ProfileService } from "./profile.service";
+import { PROFILE_FIELDS_PUBLIC } from "../../constants/profile";
 
 @UseGuards(JwtAuthGuard)
-@Controller('api/profile')
+@Controller("api/profile")
 export class ProfileController {
   constructor(private readonly profileService: ProfileService) {}
 
-  @Get(':userId')
-  async getProfile(@Param('userId') userId: number, @Request() req: any) {
+  @Get(":userId")
+  async getProfile(@Param("userId") userId: number, @Request() req: any) {
     const requester = req.user;
 
     // Manager or self -> full data
@@ -39,13 +39,13 @@ export class ProfileController {
       );
     }
 
-    throw new ForbiddenException('Not authorized to view this profile');
+    throw new ForbiddenException("Not authorized to view this profile");
   }
 
-  @Patch(':userId')
+  @Patch(":userId")
   @Roles(ROLES.MANAGER, ROLES.EMPLOYEE)
   async updateProfile(
-    @Param('userId') userId: number,
+    @Param("userId") userId: number,
     @Body() body: Record<string, any>,
     @Request() req: any,
   ) {
@@ -53,6 +53,6 @@ export class ProfileController {
     if (requester.role === ROLES.MANAGER || requester.id === +userId) {
       return this.profileService.updateProfile(userId, body);
     }
-    throw new ForbiddenException('Cannot edit this profile');
+    throw new ForbiddenException("Cannot edit this profile");
   }
 }

@@ -41,9 +41,9 @@ export default function FeedbackForm({ onNewFeedback }: FeedbackFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3 mt-6">
+    <form onSubmit={handleSubmit} className="space-y-4">
       <div>
-        <Label htmlFor="toUser">To</Label>
+        <Label htmlFor="toUser" className="mb-1 block">To</Label>
         <select
           id="toUser"
           className="w-full border rounded-md p-2 bg-background text-foreground"
@@ -60,7 +60,7 @@ export default function FeedbackForm({ onNewFeedback }: FeedbackFormProps) {
       </div>
 
       <div>
-        <Label htmlFor="content">Feedback</Label>
+        <Label htmlFor="content" className="mb-1 block">Feedback</Label>
         <Textarea
           id="content"
           value={content}

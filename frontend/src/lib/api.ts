@@ -1,17 +1,19 @@
-import { STORAGE_KEYS } from '@/constants/storage';
-import axios from 'axios';
+import { STORAGE_KEYS } from "@/constants/storage";
+import axios from "axios";
 
-const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+const isLocalhost =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1";
 
 const API_BASE_URL = isLocalhost
-  ? 'http://localhost:3000/api' // when opened in browser via localhost
-  : 'http://backend:3000/api'; // when running in internal Docker network (CI, staging, etc.)
+  ? "http://localhost:3000/api" // when opened in browser via localhost
+  : "http://backend:3000/api"; // when running in internal Docker network (CI, staging, etc.)
 
-console.log('🛰️ Using API base URL:', API_BASE_URL);
+console.log("Using API base URL:", API_BASE_URL);
 
 export const api = axios.create({
   baseURL: API_BASE_URL,
-  headers: { 'Content-Type': 'application/json' },
+  headers: { "Content-Type": "application/json" },
 });
 
 api.interceptors.request.use((config) => {
@@ -24,11 +26,10 @@ api.interceptors.request.use((config) => {
 
 export const setAuthToken = (token?: string) => {
   if (token) {
-    api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+    api.defaults.headers.common["Authorization"] = `Bearer ${token}`;
     localStorage.setItem(STORAGE_KEYS.TOKEN, token);
-  }
-  else {
-    delete api.defaults.headers.common['Authorization'];
+  } else {
+    delete api.defaults.headers.common["Authorization"];
     localStorage.removeItem(STORAGE_KEYS.TOKEN);
   }
 };
@@ -44,12 +45,16 @@ export const updateProfile = async (id: number, data: any) => {
 };
 
 export const postFeedback = async (toUserId: number, content: string) => {
-  const res = await api.post('/feedback', { toUserId, content });
+  const res = await api.post("/feedback", { toUserId, content });
   return res.data;
 };
 
-export const requestAbsence = async (data: {reason: string, start_date: string, end_date: string}) => {
-  const res = await api.post('/absence', data);
+export const requestAbsence = async (data: {
+  reason: string;
+  start_date: string;
+  end_date: string;
+}) => {
+  const res = await api.post("/absence", data);
   return res.data;
 };
 
@@ -58,7 +63,10 @@ export const getAbsences = async (all = false) => {
   return data;
 };
 
-export const updateAbsenceStatus = async (id: number, status: "approved" | "rejected") => {
+export const updateAbsenceStatus = async (
+  id: number,
+  status: "approved" | "rejected",
+) => {
   const { data } = await api.patch(`/absence/${id}`, { status });
   return data;
 };
@@ -68,19 +76,20 @@ export const updateAbsenceStatus = async (id: number, status: "approved" | "reje
 //   return data;
 // };
 
-
-
 export const getReceivedFeedback = async (userId: number) => {
   const res = await api.get(`/feedback/${userId}`);
   return res.data;
 };
 
 export const getGivenFeedback = async () => {
-  const res = await api.get('/feedback/mine/list');
+  const res = await api.get("/feedback/mine/list");
   return res.data;
 };
 
-export const updateFeedback = async (id: number, data: { content?: string; repolish?: boolean }) => {
+export const updateFeedback = async (
+  id: number,
+  data: { content?: string; repolish?: boolean },
+) => {
   const res = await api.patch(`/feedback/${id}`, data);
   return res.data;
 };

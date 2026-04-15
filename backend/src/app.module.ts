@@ -8,14 +8,14 @@ import { AbsenceModule } from "./modules/absence/absence.module";
 
 @Module({
   imports: [
-    AuthModule, 
-    DbModule, 
-    UsersModule, 
-    ProfileModule, 
+    AuthModule,
+    DbModule,
+    UsersModule,
+    ProfileModule,
     FeedbackModule,
     AbsenceModule,
   ],
   controllers: [],
-  providers: []
+  providers: [],
 })
 export class AppModule {}

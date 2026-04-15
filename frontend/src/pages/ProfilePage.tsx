@@ -205,7 +205,9 @@ function AbsenceTable({ absences, managerView, handleUpdateStatus, getStatusColo
           {absences.map((a: any) => (
             <tr key={a.id} className="border-t">
               {managerView && <td className="py-2 px-4">{a.email || "Unknown"}</td>}
-              <td className="py-2 px-4">{a.start_date} → {a.end_date}</td>
+              <td className="py-2 px-4">
+                {new Date(a.start_date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })} → {new Date(a.end_date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+              </td>
               <td className="py-2 px-4">{a.reason}</td>
               <td className="py-2 px-4">
                 <span

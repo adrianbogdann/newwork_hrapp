@@ -58,21 +58,6 @@ backend/dist/
 # yarn.lock
 # pnpm-lock.yaml
 
-# Miscellaneous
-*.tgz
-*.bak
-*.old
-*.orig
-*.rej
-*.tmp
-
-# Test artifacts
-coverage/
-.nyc_output/
-
 # TypeScript
 *.tsbuildinfo
 
-# Reports
-reports/
-*.report
